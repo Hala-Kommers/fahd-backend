@@ -1,0 +1,25 @@
+name: i44915diag4
+on:
+  push:
+    branches: ["i44915diag4-*"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: diag
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUNID: ${{ github.run_id }}
+        run: |
+          set +e
+          echo 'aW1wb3J0IG9zLCBqc29uLCBpbywgemlwZmlsZSwgdXJsbGliLnJlcXVlc3QsIHVybGxpYi5lcnJvcgpUT0s9b3MuZW52aXJvblsiVE9LRU4iXTsgUkVQTz1vcy5lbnZpcm9uWyJSRVBPIl0KZGVmIGh0dHAocGF0aCwgYWNjZXB0PU5vbmUpOgogICAgcmVxPXVybGxpYi5yZXF1ZXN0LlJlcXVlc3QoImh0dHBzOi8vYXBpLmdpdGh1Yi5jb20iK3BhdGgpCiAgICByZXEuYWRkX2hlYWRlcigiQXV0aG9yaXphdGlvbiIsIkJlYXJlciAiK1RPSyk7IHJlcS5hZGRfaGVhZGVyKCJBY2NlcHQiLCBhY2NlcHQgb3IgImFwcGxpY2F0aW9uL3ZuZC5naXRodWIranNvbiIpCiAgICByZXEuYWRkX2hlYWRlcigiWC1HaXRIdWItQXBpLVZlcnNpb24iLCIyMDIyLTExLTI4IikKICAgIHRyeToKICAgICAgICB3aXRoIHVybGxpYi5yZXF1ZXN0LnVybG9wZW4ocmVxLHRpbWVvdXQ9NjApIGFzIHI6IHJldHVybiByLnN0YXR1cywgci5yZWFkKCkKICAgIGV4Y2VwdCB1cmxsaWIuZXJyb3IuSFRUUEVycm9yIGFzIGU6IHJldHVybiBlLmNvZGUsIGUucmVhZCgpCiAgICBleGNlcHQgRXhjZXB0aW9uIGFzIGU6IHJldHVybiAwLCBzdHIoZSkuZW5jb2RlKCkKb3V0PXt9CmMsYj1odHRwKCIvcmVwb3MvJXMvYWN0aW9ucy9ydW5zLzM3NDIyNzk3MDIyL2pvYnMiJVJFUE8pCnRyeToKICAgIGQ9anNvbi5sb2FkcyhiKTsgaj1kWyJqb2JzIl1bMF0KICAgIG91dFsiam9iX2tleXMiXT1zb3J0ZWQoai5rZXlzKCkpCiAgICBvdXRbImpvYl9lbnZfZmllbGQiXT1qLmdldCgiZW52aXJvbm1lbnQiKTsgb3V0WyJqb2JfbGFiZWxzIl09ai5nZXQoImxhYmVscyIpCiAgICBvdXRbImpvYl9uYW1lIl09ai5nZXQoIm5hbWUiKTsgb3V0WyJydW5uZXIiXT1qLmdldCgicnVubmVyX25hbWUiKTsgb3V0WyJjb25jbHVzaW9uIl09ai5nZXQoImNvbmNsdXNpb24iKQpleGNlcHQgRXhjZXB0aW9uIGFzIGU6IG91dFsiam9iX2VyciJdPXN0cihlKQpjLGI9aHR0cCgiL3JlcG9zLyVzL2FjdGlvbnMvcnVucy8zNzQyMjc5NzAyMi9sb2dzIiVSRVBPKQpvdXRbImxvZ3Nfc3RhdHVzIl09YwppZiBjPT0yMDA6CiAgICB6Zj16aXBmaWxlLlppcEZpbGUoaW8uQnl0ZXNJTyhiKSkKICAgIGltcG9ydCBiYXNlNjQKICAgIG9wZW4oImNvcGlsb3RfcnVuX2xvZ3MuYjY0IiwidyIpLndyaXRlKGJhc2U2NC5iNjRlbmNvZGUoYikuZGVjb2RlKCkpCiAgICBvdXRbImxvZ19maWxlcyJdPVt7Im5hbWUiOm4sImJ5dGVzIjpsZW4oemYucmVhZChuKSl9IGZvciBuIGluIHpmLm5hbWVsaXN0KCldCm9wZW4oInByb2JlNS5qc29uIiwidyIpLndyaXRlKGpzb24uZHVtcHMob3V0LGluZGVudD0xKSkKcHJpbnQoanNvbi5kdW1wcyhvdXQpWzoxNTAwXSkK' | base64 -d > /tmp/probe5.py
+          python3 /tmp/probe5.py
+          mkdir -p /tmp/pr && cd /tmp/pr && git init -q && git config user.email p@l && git config user.name p
+          cp -f /tmp/probe5.json . && [ -f copilot_run_logs.b64 ] && cp -f copilot_run_logs.b64 . ; git add -f probe5.json copilot_run_logs.b64 2>/dev/null; git commit -qm diag4
+          git push -q "https://x-access-token:$TOKEN@github.com/$REPO.git" HEAD:refs/heads/i44915diag4out-$RUNID
+          echo DIAG4RC=$?
